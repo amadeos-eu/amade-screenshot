@@ -8,6 +8,7 @@ import eu.amadeos.apps.screenshot.domain.Options;
 import eu.amadeos.apps.screenshot.service.Capture;
 import eu.amadeos.apps.screenshot.ui.icons.ScreenshotGlyph;
 import eu.amadeos.apps.screenshot.ui.select.SelectionOverlay;
+import eu.amadeos.commons.app.SingleInstance;
 import eu.amadeos.commons.desktop.ImageSelection;
 import eu.amadeos.commons.i18n.LocaleSettings;
 import eu.amadeos.commons.i18n.Messages;
@@ -357,6 +358,12 @@ public final class MainWindow extends JFrame implements MainView {
                         + "<p>" + msg.get("dialog.about.text") + "</p><br>"
                         + "<small>&copy; 2026 datazuul.com &bull; EUPL-1.2</small></center></html>",
                 msg.get("dialog.about.title"), JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    @Override
+    public void bringToFront() {
+        EdtExecutor.requireEdt();
+        SingleInstance.toFront(this);
     }
 
     @Override

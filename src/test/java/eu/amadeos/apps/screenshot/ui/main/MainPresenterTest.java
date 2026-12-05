@@ -106,6 +106,22 @@ class MainPresenterTest {
         assertEquals(presenter.options(), new ScreenshotPreferences(dir.resolve("screenshot.properties")).options());
     }
 
+    @Test
+    void aSecondStartBringsTheWindowToTheFrontButNotWhileTakingOrClosed() {
+        presenter.startedAgain();
+        assertEquals(List.of("front"), view.events);
+
+        presenter.take();
+        presenter.startedAgain();
+        assertEquals(List.of("front", "hide"), view.events, "the window keeps out of the shot");
+        executor.runAll();
+
+        presenter.exit();
+        view.events.clear();
+        presenter.startedAgain();
+        assertEquals(List.of(), view.events);
+    }
+
     // --8<-- [start:take]
     @Test
     void theDesktopIsTakenWithTheWindowOutOfTheWay() {

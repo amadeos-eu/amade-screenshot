@@ -105,6 +105,11 @@ final class FakeView implements MainView {
     }
 
     @Override
+    public void bringToFront() {
+        events.add("front");
+    }
+
+    @Override
     public void close() {
         closed = true;
     }
