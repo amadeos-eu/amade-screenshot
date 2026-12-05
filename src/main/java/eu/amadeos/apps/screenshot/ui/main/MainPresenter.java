@@ -302,6 +302,15 @@ public class MainPresenter {
     }
     // --8<-- [end:exit]
 
+    /**
+     * The program was started again while this window is open: bring it to the front. Not while a screenshot is
+     * being taken, when the window keeps out of the way, nor once it is closed.
+     */
+    public void startedAgain() {
+        if (closed || taking) return;
+        view.bringToFront();
+    }
+
     public boolean isClosed() {
         return closed;
     }

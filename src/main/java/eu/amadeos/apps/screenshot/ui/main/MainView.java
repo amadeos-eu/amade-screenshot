@@ -49,6 +49,9 @@ public interface MainView {
 
     void showAbout();
 
+    /** Brings the window to the front, for a second start of the program. */
+    void bringToFront();
+
     /** Closes the window for good. */
     void close();
 }
